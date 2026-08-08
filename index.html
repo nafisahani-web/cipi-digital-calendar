@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Kalender Digital CIPI - Center for Intelligent Productivity and Innovation"
+    >
+
+    <title>CIPI Calendar</title>
+
+
+    <!-- ==============================
+         GOOGLE FONT
+    =============================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- ==============================
+         FONT AWESOME
+    =============================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+
+    <!-- ==============================
+         CSS
+    =============================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     APP
+=================================================== -->
+
+<div class="calendar-app">
+
+
+    <!-- ==================================================
+         SIDEBAR
+    =================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="brand">
+
+            <div class="brand-logo">
+
+                <!--
+                    Nanti ganti dengan logo CIPI asli
+                    di assets/logo-cipi.png
+                -->
+
+                <img
+                    src="assets/logo-cipi.jpg"
+                    alt="Logo CIPI"
+                >
+
+            </div>
+
+
+            <div class="brand-text">
+
+                <h1>CIPI</h1>
+
+                <span>
+                    Center for Intelligent<br>
+                    Productivity and Innovation
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADD EVENT -->
+
+        <button
+            class="btn-add-event"
+            id="btnAddEvent"
+        >
+
+            <i class="fa-solid fa-plus"></i>
+
+            <span>
+                Tambah Event
+            </span>
+
+        </button>
+
+
+        <!-- TODAY CARD -->
+
+        <section class="today-card">
+
+
+            <div class="section-label">
+
+                <span>
+                    HARI INI
+                </span>
+
+                <i class="fa-regular fa-calendar"></i>
+
+            </div>
+
+
+            <div
+                class="today-number"
+                id="todayNumber"
+            >
+                08
+            </div>
+
+
+            <div
+                class="today-date"
+                id="todayDate"
+            >
+                Agustus 2026
+            </div>
+
+
+            <div
+                class="today-day"
+                id="todayDay"
+            >
+                Sabtu
+            </div>
+
+
+        </section>
+
+
+        <!-- EVENT LIST -->
+
+        <section class="event-section">
+
+
+            <div class="section-heading">
+
+                <h2>
+                    Event CIPI
+                </h2>
+
+                <span
+                    class="event-count"
+                    id="eventCount"
+                >
+                    0
+                </span>
+
+            </div>
+
+
+            <div
+                class="event-list"
+                id="eventList"
+            >
+
+                <!--
+                    Event akan dibuat
+                    menggunakan JavaScript
+                -->
+
+                <div class="empty-event">
+
+                    <i class="fa-regular fa-calendar-xmark"></i>
+
+                    <p>
+                        Belum ada event
+                    </p>
+
+                    <span>
+                        Event CIPI akan muncul di sini.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-footer">
+
+            <span>
+                CIPI
+            </span>
+
+            <span>
+                •
+            </span>
+
+            <span>
+                Knowledge · Productivity · Innovation
+            </span>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- ==================================================
+         MAIN CONTENT
+    =================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOP NAVBAR -->
+
+        <header class="topbar">
+
+
+            <div class="page-title">
+
+                <span>
+                    CIPI ORGANIZATION
+                </span>
+
+                <h2>
+                    Digital Calendar
+                </h2>
+
+            </div>
+
+
+            <div class="top-actions">
+
+
+                <!-- SEARCH -->
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="searchEvent"
+                        placeholder="Cari event..."
+                    >
+
+                </div>
+
+
+                <!-- TODAY -->
+
+                <button
+                    class="btn-today"
+                    id="btnToday"
+                >
+
+                    Hari Ini
+
+                </button>
+
+
+                <!-- THEME -->
+
+                <button
+                    class="icon-button"
+                    id="btnTheme"
+                    title="Ubah tema"
+                >
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- ==================================================
+             CALENDAR HEADER
+        =================================================== -->
+
+        <section class="calendar-header">
+
+
+            <div class="month-navigation">
+
+
+                <button
+                    class="nav-button"
+                    id="btnPreviousMonth"
+                    aria-label="Bulan sebelumnya"
+                >
+
+                    <i class="fa-solid fa-chevron-left"></i>
+
+                </button>
+
+
+                <div class="month-title">
+
+                    <h1 id="monthTitle">
+                        Agustus 2026
+                    </h1>
+
+                    <span id="monthSubtitle">
+                        Kalender kegiatan CIPI
+                    </span>
+
+                </div>
+
+
+                <button
+                    class="nav-button"
+                    id="btnNextMonth"
+                    aria-label="Bulan berikutnya"
+                >
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+
+            </div>
+
+
+            <!-- VIEW OPTIONS -->
+
+            <div class="calendar-options">
+
+
+                <button
+                    class="view-button active"
+                    data-view="month"
+                >
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    Bulan
+
+                </button>
+
+
+                <button
+                    class="view-button"
+                    data-view="list"
+                >
+
+                    <i class="fa-solid fa-list"></i>
+
+                    Agenda
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==================================================
+             CALENDAR
+        =================================================== -->
+
+        <section class="calendar-wrapper">
+
+
+            <!-- WEEK DAYS -->
+
+            <div class="weekdays">
+
+
+                <div>
+                    Min
+                </div>
+
+                <div>
+                    Sen
+                </div>
+
+                <div>
+                    Sel
+                </div>
+
+                <div>
+                    Rab
+                </div>
+
+                <div>
+                    Kam
+                </div>
+
+                <div>
+                    Jum
+                </div>
+
+                <div>
+                    Sab
+                </div>
+
+
+            </div>
+
+
+            <!-- CALENDAR GRID -->
+
+            <div
+                class="calendar-grid"
+                id="calendarGrid"
+            >
+
+                <!--
+                    42 cell kalender
+                    dibuat JavaScript
+                -->
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==================================================
+             FOOTER
+        =================================================== -->
+
+        <footer class="main-footer">
+
+
+            <div>
+
+                <strong>
+                    CIPI
+                </strong>
+
+                <span>
+                    Center for Intelligent Productivity and Innovation
+                </span>
+
+            </div>
+
+
+            <div>
+
+                Knowledge • Productivity • Innovation • Impact
+
+            </div>
+
+
+        </footer>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- ==================================================
+     EVENT MODAL
+=================================================== -->
+
+<div
+    class="modal-overlay"
+    id="eventModal"
+>
+
+
+    <div
+        class="event-modal"
+        role="dialog"
+        aria-modal="true"
+    >
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-header">
+
+
+            <div>
+
+                <span class="modal-kicker">
+                    CIPI CALENDAR
+                </span>
+
+                <h2 id="modalTitle">
+                    Tambah Event
+                </h2>
+
+            </div>
+
+
+            <button
+                class="modal-close"
+                id="btnCloseModal"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- FORM -->
+
+        <form id="eventForm">
+
+
+            <!-- DATE -->
+
+            <div class="form-group">
+
+
+                <label for="eventDate">
+
+                    Tanggal
+
+                </label>
+
+
+                <div class="input-wrapper">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <input
+                        type="date"
+                        id="eventDate"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- TITLE -->
+
+            <div class="form-group">
+
+
+                <label for="eventTitle">
+
+                    Nama Event
+
+                </label>
+
+
+                <div class="input-wrapper">
+
+                    <i class="fa-solid fa-heading"></i>
+
+                    <input
+                        type="text"
+                        id="eventTitle"
+                        placeholder="Contoh: Workshop Innovation"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- CATEGORY -->
+
+            <div class="form-group">
+
+
+                <label for="eventCategory">
+
+                    Kategori
+
+                </label>
+
+
+                <div class="input-wrapper">
+
+                    <i class="fa-solid fa-tag"></i>
+
+                    <select id="eventCategory">
+
+                        <option value="innovation">
+                            Innovation
+                        </option>
+
+                        <option value="productivity">
+                            Productivity
+                        </option>
+
+                        <option value="education">
+                            Education
+                        </option>
+
+                        <option value="organization">
+                            Organization
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+
+                <label for="eventDescription">
+
+                    Deskripsi
+
+                </label>
+
+
+                <textarea
+                    id="eventDescription"
+                    rows="4"
+                    placeholder="Tambahkan deskripsi event..."
+                ></textarea>
+
+
+            </div>
+
+
+
+            <!-- LOCATION -->
+
+            <div class="form-group">
+
+
+                <label for="eventLocation">
+
+                    Lokasi
+
+                </label>
+
+
+                <div class="input-wrapper">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <input
+                        type="text"
+                        id="eventLocation"
+                        placeholder="Contoh: Ruang Seminar CIPI"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- TIME -->
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+
+                    <label for="eventStart">
+
+                        Mulai
+
+                    </label>
+
+
+                    <input
+                        type="time"
+                        id="eventStart"
+                    >
+
+
+                </div>
+
+
+                <div class="form-group">
+
+
+                    <label for="eventEnd">
+
+                        Selesai
+
+                    </label>
+
+
+                    <input
+                        type="time"
+                        id="eventEnd"
+                    >
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- BUTTON -->
+
+            <div class="modal-actions">
+
+
+                <button
+                    type="button"
+                    class="btn-cancel"
+                    id="btnCancel"
+                >
+
+                    Batal
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="btn-save"
+                >
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Simpan Event
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- ==================================================
+     EVENT DETAIL MODAL
+=================================================== -->
+
+<div
+    class="modal-overlay"
+    id="eventDetailModal"
+>
+
+    <div
+        class="event-detail-modal"
+        role="dialog"
+        aria-modal="true"
+    >
+
+        <!-- HEADER -->
+
+        <div class="detail-header">
+
+            <div>
+                <span class="modal-kicker">
+                    CIPI CALENDAR
+                </span>
+
+                <h2 id="detailEventTitle">
+                    Event CIPI
+                </h2>
+            </div>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeDetailModal"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <!-- CATEGORY -->
+
+        <div class="detail-category">
+            <i class="fa-solid fa-tag"></i>
+
+            <span id="detailEventCategory">
+                Innovation
+            </span>
+        </div>
+
+
+        <!-- INFORMATION -->
+
+        <div class="detail-info">
+
+            <div class="detail-info-item">
+
+                <i class="fa-regular fa-calendar"></i>
+
+                <div>
+                    <small>Tanggal</small>
+
+                    <span id="detailEventDate">
+                        -
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="detail-info-item">
+
+                <i class="fa-regular fa-clock"></i>
+
+                <div>
+                    <small>Waktu</small>
+
+                    <span id="detailEventTime">
+                        -
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="detail-info-item">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <div>
+                    <small>Lokasi</small>
+
+                    <span id="detailEventLocation">
+                        -
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DESCRIPTION -->
+
+        <div class="detail-description">
+
+            <span>Deskripsi</span>
+
+            <p id="detailEventDescription">
+                Belum ada deskripsi event.
+            </p>
+
+        </div>
+
+
+        <!-- ACTION -->
+
+        <div class="detail-actions">
+
+            <button
+                type="button"
+                class="btn-cancel"
+                id="detailDeleteEvent"
+            >
+                <i class="fa-regular fa-trash-can"></i>
+                Hapus
+            </button>
+
+            <button
+                type="button"
+                class="btn-save"
+                id="detailEditEvent"
+            >
+                <i class="fa-regular fa-pen-to-square"></i>
+                Edit Event
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ==================================================
+     JAVASCRIPT
+=================================================== -->
+<!-- =========================================================
+     EVENT DETAIL MODAL
+     ========================================================= -->
+
+<div class="modal-overlay" id="eventDetailModal">
+
+    <div class="event-detail-modal">
+
+        <!-- HEADER -->
+
+        <div class="detail-header">
+
+            <div>
+
+                <span class="detail-kicker">
+                    CIPI EVENT
+                </span>
+
+                <h2 id="detailEventTitle">
+                    Nama Event
+                </h2>
+
+            </div>
+
+            <button
+                type="button"
+                class="detail-close"
+                id="closeDetailModal"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- CATEGORY -->
+
+        <div
+            class="detail-category"
+            id="detailEventCategory"
+        >
+
+            Innovation
+
+        </div>
+
+
+        <!-- INFORMATION -->
+
+        <div class="detail-info">
+
+            <div class="detail-info-item">
+
+                <div class="detail-icon">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Tanggal</span>
+
+                    <strong id="detailEventDate">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-info-item">
+
+                <div class="detail-icon">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Waktu</span>
+
+                    <strong id="detailEventTime">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-info-item">
+
+                <div class="detail-icon">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Lokasi</span>
+
+                    <strong id="detailEventLocation">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DESCRIPTION -->
+
+        <div class="detail-description">
+
+            <span>Deskripsi</span>
+
+            <p id="detailEventDescription">
+                Belum ada deskripsi event.
+            </p>
+
+        </div>
+
+
+        <!-- ACTIONS -->
+
+        <div class="detail-actions">
+
+            <button
+                type="button"
+                class="detail-delete"
+                id="detailDeleteEvent"
+            >
+
+                <i class="fa-regular fa-trash-can"></i>
+
+                Hapus
+
+            </button>
+
+
+            <button
+                type="button"
+                class="detail-edit"
+                id="detailEditEvent"
+            >
+
+                <i class="fa-regular fa-pen-to-square"></i>
+
+                Edit Event
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script
+    src="js/calendar.js"
+></script>
+
+
+</body>
+
+</html>
